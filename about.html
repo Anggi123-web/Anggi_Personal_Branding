@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNUR - Portfolio (Responsif)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Pengaturan Font Sesuai Permintaan (Tetap) */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');
+
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        @font-face {
+            font-family: 'Nico Moji';
+            src: url('https://fonts.gstatic.com/s/nicomoji/v20/6NU_8FK1yJ2qX-L8Q-Y3_D80.woff2') format('woff2');
+            font-display: swap;
+        }
+
+        /* LATAR BELAKANG GAMBAR HERO (Dibuat Responsif) */
+        .bg-hero-image {
+            background-image: url('asset/bg.png');
+            background-color: #17002C;
+            
+            /* Gunakan cover agar responsif */
+            background-size: cover; 
+            background-position: center top;
+            background-repeat: no-repeat;
+            
+            position: relative;
+            box-shadow: inset 0 0 0 2000px rgba(23, 0, 44, 0.75);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Latar Belakang Profil (Dibuat Responsif) */
+        .bg-profil-image {
+            background-image: url('asset/bg2.png');
+            background-color: #17002C;
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            position: relative;
+            box-shadow: inset 0 0 0 2000px rgba(23, 0, 44, 0.75);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+
+        /* Gaya untuk "orb" atau bola bercahaya ungu (Dibiarkan tetap) */
+        .orb {
+            position: absolute;
+            background: radial-gradient(circle, #B9A6D8 0%, #805CBC 100%);
+            border-radius: 9999px;
+            box-shadow: 0 0 30px 10px rgba(128, 92, 188, 0.5);
+            filter: blur(5px);
+            z-index: 20;
+        }
+
+        /* Z-index untuk konten utama */
+        .main-content {
+            z-index: 30;
+        }
+        
+        /* Posisi dan ukuran orb (Dibiarkan tetap) */
+        .orb-large { width: 250px; height: 250px; }
+        .orb-medium { width: 150px; height: 150px; }
+        .orb-small { width: 80px; height: 80px; }
+        
+        #orb1 { top: 15%; left: 10%; }
+        #orb2 { top: 10%; right: 5%; }
+        #orb3 { top: 30%; right: 40%; }
+        #orb4 { bottom: 50%; left: 3%; }
+        
+        /* Override untuk teks judul agar garis tinggi lebih rapat */
+        .hero-title {
+            line-height: 1.1;
+        }
+
+        /* Gaya untuk Gambar Ikon Panah (Dibuat Responsif) */
+        .arrow-icon-container {
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            width: 40px; 
+            height: 40px;
+        }
+        @media (min-width: 640px) {
+             .arrow-icon-container {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        .arrow-icon-container img {
+            width: 50%;
+            height: 50%;
+            object-fit: contain;
+            transform: rotate(-45deg);
+        }
+
+        /* Gaya Project Card (Tetap) */
+        .project-card {
+            background: linear-gradient(to bottom, rgba(128, 92, 188, 0.4), rgba(30, 41, 59, 0.6));
+            border-radius: 1.5rem;
+            border: 2px solid #805cbc;
+            box-shadow: 0px 0px 28px -1px rgba(128, 92, 188, 1.0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 40px 0px rgba(128, 92, 188, 1.0);
+        }
+
+        /* Gaya Service Card (Dibuat Responsif) */
+        .service-card {
+            width: 100%; /* Agar memenuhi grid */
+            max-width: 240px; /* Batasan maksimum */
+            height: 288px; 
+            border-radius: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover{
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-[#17002C]">
+    <div class="fixed top-0 left-0 w-full z-50 bg-black/25 backdrop-blur-xl"> 
+        <nav class="flex justify-between items-center py-4 px-4 md:px-8 max-w-7xl mx-auto">
+            <img src="asset/ANNUR.png" alt="ANNUR Logo" class="w-24 h-10 sm:w-28 sm:h-12 object-contain" />
+            
+            <div class="hidden md:flex items-center space-x-8 font-montserrat">
+                <a href="index.html" class="text-white text-base font-medium hover:text-violet-500 transition duration-300">Home</a>
+                <a href="portfolio.html" class="text-white text-base font-medium hover:text-violet-500 transition duration-300">Portfolio</a>
+                <a href="about.html" class="text-violet-500 text-base font-medium hover:text-white transition duration-300">About me</a>
+            </div>
+            
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <input type="text" placeholder="" class="hidden lg:block w-32 xl:w-40 h-8 bg-transparent rounded-xl border-2 border-violet-500 p-2 focus:ring-2 focus:ring-violet-500 focus:outline-none text-white placeholder-gray-400 text-sm">
+                
+                <div class="w-16 sm:w-20 h-8 bg-violet-500 rounded-xl hover:bg-violet-600 transition duration-300 flex items-center justify-center cursor-pointer">
+                    <span class="text-white text-sm sm:text-base font-medium font-montserrat">Login</span>
+                </div>
+
+                <button id="menu-toggle" class="md:hidden text-white focus:outline-none p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path id="open-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="mobile-menu" class="hidden fixed top-[64px] left-0 w-full z-40 bg-[#17002C] border-t border-violet-500 shadow-lg md:hidden">
+        <div class="flex flex-col space-y-4 p-6 font-montserrat">
+            <a href="index.html" class="text-white text-lg font-medium hover:text-violet-500 transition duration-300 border-b border-violet-500/20 pb-2">Home</a>
+            <a href="portfolio.html" class="text-white text-lg font-medium hover:text-violet-500 transition duration-300 border-b border-violet-500/20 pb-2">Portfolio</a>
+            <a href="about.html" class="text-violet-500 text-lg font-medium hover:text-white transition duration-300 pb-2">About me</a>
+        </div>
+    </div>
+
+
+    <section>
+        <div class="bg-hero-image">
+    
+            <div id="orb1" class="orb orb-small"></div>
+            <div id="orb2" class="orb orb-large"></div>
+            <div id="orb3" class="orb orb-medium"></div>
+            <div id="orb4" class="orb orb-medium"></div>
+    
+            <div class="main-content relative pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-24 px-4 sm:px-8">
+                <header
+                    class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between">
+    
+                    <div class="max-w-xl lg:max-w-[55%] pr-0 md:pr-8 mb-10 lg:mb-0 text-center lg:text-left">
+    
+                        <h1
+                            class="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold font-montserrat tracking-tight hero-title">
+                            Coming Soon!
+                        </h1>
+    
+                        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start">
+                            <p
+                                class="text-white text-lg sm:text-xl lg:text-2xl font-semibold font-montserrat opacity-90 text-center sm:text-left mb-4 sm:mb-0 whitespace-normal">
+                                Coming Soon.
+                            </p>
+    
+                            <div class="arrow-icon-container sm:ml-6 mt-2 sm:mt-0">
+                                <img src="asset/Union.png" alt="Arrow Down" />
+                            </div>
+                        </div>
+    
+                    </div>
+
+                    <div class="relative w-full max-w-xs pt-24 sm:max-w-sm lg:max-w-md mt-10 lg:mt-0 flex justify-center lg:justify-end mx-auto lg:mx-0">
+                        <img src="asset/pagesvg.png" alt="Ilustrasi Web"
+                            class="w-full h-auto max-h-[450px] sm:max-h-[530px] object-contain relative z-30 lg:-mt-20 " />
+                    </div>
+    
+                </header>
+    
+            </div>
+        </div>
+    </section>
+
+    <section class="px-4 py-20 mt-4" id="resi">
+      <div class="mx-auto text-center max-w-7xl">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl sm:text-4xl font-bold text-orange-500 mb-4">
+            Order Now For Our Website Development Digest
+          </h2>
+          
+          <p class="text-slate-500 mb-8 px-2">Terima berita terkini, tips, dan wawasan terbaik dari kami tentang dunia pengembangan<br class="hidden sm:block"/>website langsung ke email Anda setiap kuartal.</p>
+
+          <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-5 max-w-xl mx-auto">
+            <input id="resiInput" type="email" class="w-full p-3 sm:p-4 border bg-[#381E58] rounded-full border-[#624D77] text-white placeholder-gray-400" placeholder="Email address">
+            <button onclick="sendnow()" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white w-full sm:w-auto px-10 py-3 rounded-full hover:opacity-90 transition duration-300">
+              Send Now
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-white py-10 px-4 sm:px-8">
+      <div class="container mx-auto max-w-7xl">
+        <div class="flex flex-col md:flex-row justify-between border-t-2 border-[#8F8598] pt-8 space-y-8 md:space-y-0">
+          
+          <div class="w-full md:w-1/4">
+            <h3 class="text-xl font-semibold mb-4">My Skill</h3>
+            <ul class="text-sm space-y-2">
+              <li class="hover:text-orange-400 transition-colors duration-300">Desain Grafis</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">Software Developer</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">Fotografi</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">Videografi</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">Video Editing</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">Dasar Jaringan</li>
+            </ul>
+          </div>
+    
+          <div class="w-full md:w-1/4">
+            <h3 class="text-xl font-semibold mb-4">Pages</h3>
+            <ul class="text-sm space-y-2">
+              <li class="hover:text-orange-400 transition-colors duration-300">Home Page</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">Portfolio Page</li>
+              <li class="hover:text-orange-400 transition-colors duration-300">About Page</li>
+            </ul>
+          </div>
+    
+          <div class="w-full md:w-1/4">
+            <h3 class="text-xl font-semibold mb-4">Contact</h3>
+            <ul class="space-y-2 text-sm">
+              <li>Email: <a href="mailto:annuranggidwinur@gmail.com" class="hover:text-orange-400 transition-colors duration-300">annuranggidwinur@gmail.com</a></li>
+              <li>Telepon: <a href="tel:+62-823-9719-3959" class="hover:text-orange-400 transition-colors duration-300">+62-823-9719-3959</a></li>
+            </ul>
+            <img src="asset/ANNUR2.png" alt="logo2" class="py-4 w-32 h-auto mt-6">
+            <img src="asset/logo 2.png" alt="logo2" class="w-20 h-auto">
+          </div>
+        </div>
+    
+        <div class="mt-10 text-center text-sm pt-4 border-t border-gray-700">
+          <p>© 2025 Bomi Dev. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+    
+    <script>
+      function sendnow() {
+        const email = document.getElementById('resiInput').value;
+        if (email) {
+          alert(`Email ${email} telah didaftarkan untuk Order Website Development Digest!`);
+          document.getElementById('resiInput').value = '';
+        } else {
+          alert('Mohon masukkan alamat email Anda.');
+        }
+      }
+
+      // Logic untuk Hamburger Menu
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('open-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      menuToggle.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          openIcon.classList.toggle('hidden');
+          closeIcon.classList.toggle('hidden');
+      });
+    </script>
+</body>
+
+</html>
